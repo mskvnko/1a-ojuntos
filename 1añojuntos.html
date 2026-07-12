@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor 💕</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Fondo Animado de Corazones */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-particle {
+            position: absolute;
+            bottom: -20px;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-105vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor Principal */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        /* Estilos del Sobre / Carta */
+        .envelope-wrapper {
+            cursor: pointer;
+            transition: transform 0.5s;
+        }
+
+        .envelope {
+            background: #1a1a1a;
+            border: 3px solid #b30000;
+            padding: 40px 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(179, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .envelope h2 {
+            color: #b30000;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .heart-seal {
+            font-size: 50px;
+            color: #b30000;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Contenido Oculto de la Carta */
+        .main-card {
+            display: none;
+            background: #141414;
+            border: 2px solid #b30000;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(179, 0, 0, 0.6);
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .main-card h1 {
+            color: #b30000;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(179, 0, 0, 0.5);
+        }
+
+        /* Menú de Botones */
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .menu-btn {
+            background: #000000;
+            color: #ffffff;
+            border: 1px solid #b30000;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background: #b30000;
+            box-shadow: 0 0 15px #b30000;
+            transform: translateY(-2px);
+        }
+
+        /* Pantalla de Respuestas */
+        .content-display {
+            display: none;
+            background: #0d0d0d;
+            border-left: 4px solid #b30000;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: left;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-display h3 {
+            color: #b30000;
+            margin-bottom: 10px;
+        }
+
+        .content-display p {
+            line-height: 1.6;
+            font-size: 0.95rem;
+            color: #e0e0e0;
+        }
+
+        .back-btn {
+            margin-top: 15px;
+            background: transparent;
+            color: #b30000;
+            border: none;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        /* Estilo para Poema */
+        .poem {
+            font-style: italic;
+            text-align: center;
+            white-space: pre-line;
+        }
+
+        /* Ajuste de Playlist */
+        .spotify-container {
+            margin-top: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="TU_LINK_DE_AUDIO_HEAVENLY.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <div class="envelope-wrapper" id="envelope-wrapper" onclick="openLetter()">
+            <div class="envelope">
+                <h2>Tienes una cartita de amor...</h2>
+                <p>Haz clic para abrir 💌</p>
+                <span class="heart-seal">❤</span>
+            </div>
+        </div>
+
+        <div class="main-card" id="main-card">
+            <h1>Feliz Aniversario, Mi Amor ❤️</h1>
+            <p style="margin-bottom: 20px; font-size: 0.9rem; color: #aaa;">Elige un recuerdo de nuestro menú especial:</p>
+
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="showContent('roblox')">1.- Nuestro primer juego en Roblox 💕</button>
+                <button class="menu-btn" onclick="showContent('minecraft')">2.- Chopecha en Minecraft 💕</button>
+                <button class="menu-btn" onclick="showContent('rave')">3.- Ver peli en Rave 💕</button>
+                <button class="menu-btn" onclick="showContent('poema')">4.- Poema a mi amorcito 💕</button>
+                <button class="menu-btn" onclick="showContent('playlist')">5.- playlist corta para mi amorcito 💕🎵</button>
+            </div>
+
+            <div class="content-display" id="content-display">
+                <div id="text-target"></div>
+                <button class="back-btn" onclick="hideContent()">← Volver al menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para abrir la carta e iniciar música
+        function openLetter() {
+            document.getElementById('envelope-wrapper').style.display = 'none';
+            document.getElementById('main-card').style.display = 'block';
+            
+            // Intenta reproducir la música
+            var music = document.getElementById('bg-music');
+            music.play().catch(function(error) {
+                console.log("El navegador bloqueó el audio automático. Haz clic en la pantalla para sonar.");
+            });
+        }
+
+        // Generador de partículas de corazones (Rojos y Negros)
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#b30000', '#000000', '#ff3333', '#262626'];
+        
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            
+            particlesContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }, 300);
+
+        // Textos Interactivos de las Opciones
+        const recuerdos = {
+            roblox: `<h3>Nuestro Primer Juego en Roblox 💕</h3>
+                     <p>¿Te acuerdas de ese día? Estaba súper nerviosa pero desde ese primer momento jugando juntos supe que todo sería increíble contigo. Pasamos horas riéndonos y haciendo tonterías. ¡El mejor inicio de todos! hoy quisiera revivar ese dia y por eso quiero que hoy jugemos aquel juego mi niño hermoso 💖.</p>`,
+            
+            minecraft: `<h3>Chopecha en Minecraft 💕</h3>
+                        <p>Nuestra casita, las noches sobreviviendo a los monstruos y todos los momentos tiernos que hemos pasado juntos. No importa cuántos mundos creemos, mi lugar favorito en todo el juego siempre será a tu lado.
+                        Te tengo una chopecha mi niño y no sabes lo ansiosa que estoy por que la veas, wue dices mi niño?? ya kelesh verla amorcito?.</p>`,
+            
+            rave: `<h3>Ver Peli en Rave 💕</h3>
+                   <p>Aunque estemos lejos físicamente, esas noches viendo pelis en Rave sintiendo que estamos en el mismo sillón compartiendo palomitas son mágicas. No importa la distancia, tus comentarios a mitad de la peli me encantan.
+                   JAJAJAJAJAJAJA asi es mi niño, hoy veremos una peli, llamada "A dos metros de ti". tu decides cuando quieres que vayamos a verla mi cielo 💗.</p>`,
+            
+            poema: `<h3>Poema a mi amorcito 💕</h3>
+                    <p class="poem">Tú eres mi momento favorito,
+                    mi refugio en la distancia,
+                    la luz de mi camino entero,
+                    y a quien con toda el alma quiero.
+                    
+                    No importa el tiempo ni el lugar,
+                    si al final del día te puedo amar,
+                    eres mi sueño hecho realidad,
+                    mi amor eterno y mi felicidad.</p>`,
+            
+            playlist: `<h3>playlist corta para mi amorcito 🎵</h3>
+                       <p>Aquí tienes las canciones que me recuerdan a ti cada segundo:</p>
+                       <div class="spotify-container">
+                           <iframe src="https://open.spotify.com/embed/playlist/2nQDW3X7xnZ0rFObLE6T9M" width="100%" height="352" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+                       </div>`
+        };
+
+        function showContent(key) {
+            document.getElementById('text-target').innerHTML = recuerdos[key];
+            document.getElementById('content-display').style.display = 'block';
+            
+            // Auto scroll hacia la respuesta
+            document.getElementById('content-display').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideContent() {
+            document.getElementById('content-display').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
